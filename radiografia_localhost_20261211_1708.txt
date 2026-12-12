@@ -1,0 +1,77 @@
+Radiografía de procesos · localhost · 2026-12-11 17:08 · muestra: muestras_ps_linux.txt
+
+=== 1 · Tablero por estado ===
+Total de procesos: 36
+Cantidad de procesos por estado:
+28  S   Dormido interrumpible
+3   I   Inactivo del nucleo
+2   Z   Zombi
+2   R   Ejecucion o listo
+1   T   Detenido
+→ Sección 1: OK
+
+=== 2 · Procesos por dueño ===
+CANTIDAD USUARIO
+     19 root
+     15 ana
+      1 dbus
+      1 chrony
+→ Sección 2: OK
+
+=== 3 · Los que más consumen ===
+Cinco procesos con mayor uso de CPU:
+PID      USUARIO          %CPU     %MEM     NOMBRE
+2250     ana              98.7     0.0      yes
+2301     ana              1.2      6.3      firefox
+2004     ana              0.3      4.8      gnome-shell
+802      root             0.1      1.1      firewalld
+1        root             0.0      0.3      systemd
+
+Cinco procesos con mayor uso de memoria:
+PID      USUARIO          %CPU     %MEM     NOMBRE
+2301     ana              1.2      6.3      firefox
+2004     ana              0.3      4.8      gnome-shell
+2141     ana              0.0      1.2      gnome-terminal-
+802      root             0.1      1.1      firewalld
+770      root             0.0      0.6      NetworkManager
+→ Sección 3: OK
+
+=== 4 · Zombis y su padre (umbral: 1) ===
+Cantidad de procesos zombi: 2
+PID      PPID     USUARIO          PROCESO              PADRE
+2274     2270     ana              tar                  respaldo.sh
+2275     2270     ana              gzip                 respaldo.sh
+Un zombi desaparece cuando su proceso padre recoge su estado con wait().
+→ Sección 4: ALERTA
+
+=== 5 · Platos de la casa (servicios) ===
+Servicios en marcha: 36
+Servicios fallidos: 0
+No se encontraron servicios fallidos.
+→ Sección 5: OK
+
+=== 6 · Agenda del gerente (temporizadores) ===
+Temporizadores de systemd (hasta 10):
+Fri 2026-12-11 17:14:35 -05     6min -                           - dnf-makecache.timer          dnf-makecache.service
+Fri 2026-12-11 17:17:13 -05     8min -                           - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Fri 2026-12-11 17:39:59 -05    31min Fri 2026-12-11 16:49:20 -05 - fwupd-refresh.timer          fwupd-refresh.service
+Sat 2026-12-12 00:29:15 -05       7h Fri 2026-12-11 16:30:24 -05 - plocate-updatedb.timer       plocate-updatedb.service
+Sat 2026-12-12 00:48:27 -05       7h Fri 2026-12-11 16:49:58 -05 - logrotate.timer              logrotate.service
+Sun 2026-12-13 01:00:00 -05 1 day 7h Wed 2026-12-09 11:01:59 -05 - raid-check.timer             raid-check.service
+Mon 2026-12-14 00:35:46 -05   2 days Wed 2026-12-09 12:49:58 -05 - fstrim.timer                 fstrim.service
+
+Crontab del usuario:
+El usuario no tiene crontab.
+→ Sección 6: OK
+
+=== 7 · Veredicto ===
+Sección 1: OK
+Sección 2: OK
+Sección 3: OK
+Sección 4: ALERTA
+Sección 5: OK
+Sección 6: OK
+Total de secciones con ALERTA: 1
+VEREDICTO GENERAL: ALERTA
+
+Informe guardado en: radiografia_localhost_20261211_1708.txt

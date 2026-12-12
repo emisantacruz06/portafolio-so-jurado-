@@ -1,0 +1,39 @@
+=== preparar_vm_alma.sh · semana 6 · 2026-12-09 12:32 ===
+Sistema: AlmaLinux 10.2 (Lavender Lion) · núcleo 6.12.0-211.68.1.el10_2.x86_64
+
+--- Paquetes comunes ---
+  · psmisc ya estaba instalado
+  · procps-ng ya estaba instalado
+  · util-linux ya estaba instalado
+  · git ya estaba instalado
+  · bash-completion ya estaba instalado
+  · fieecec añadido al grupo systemd-journal (cierra sesión y vuelve a entrar para que surta efecto)
+
+--- Semana 6 · Procesos: el tablero, los recados y los platos de la casa ---
+  · procps-ng ya estaba instalado
+  · psmisc ya estaba instalado
+  · cronie ya estaba instalado
+  · openssh-server ya estaba instalado
+  · python3 ya estaba instalado
+  · crond ya estaba activo
+  · sshd ya estaba activo
+
+--- Verificación semana 6 ---
+  ✓ ps disponible
+  ✓ top disponible
+  ✓ pstree disponible
+  ✓ pgrep disponible
+  ✓ kill disponible
+  ✓ nice disponible
+  ✓ renice disponible
+  ✓ systemctl disponible
+  ✓ systemd-run disponible
+  ✓ journalctl disponible
+  ✓ crontab disponible
+  ✓ python3 disponible
+  ✓ crond activo (la agenda clásica)
+  ✓ sshd activo (un plato de la casa)
+  ✓ fieecec tiene su gestor de usuario (systemd --user): podrá crear timers sin sudo
+  ✓ bash atrapa recados con trap
+
+Todo listo: 16 comprobaciones correctas. Tu VM está preparada para la semana 6.
