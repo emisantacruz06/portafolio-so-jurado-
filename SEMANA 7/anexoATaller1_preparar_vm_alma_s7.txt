@@ -1,0 +1,38 @@
+fieecec@localhost:~$ sudo bash preparar_vm_alma_s7.sh 7
+=== preparar_vm_alma.sh · semana 7 · 2026-12-16 11:19 ===
+Sistema: AlmaLinux 10.2 (Lavender Lion) · núcleo 6.12.0-211.68.1.el10_2.x86_64
+
+--- Paquetes comunes ---
+  · psmisc ya estaba instalado
+  · procps-ng ya estaba instalado
+  · util-linux ya estaba instalado
+  · git ya estaba instalado
+  · bash-completion ya estaba instalado
+  · fieecec ya está en el grupo systemd-journal
+
+--- Semana 7 · Planificación, hilos y multinúcleo ---
+  · procps-ng ya estaba instalado
+  · util-linux ya estaba instalado
+  · instalando sysstat ...
+    listo
+  · gcc ya estaba instalado
+  · glibc-devel ya estaba instalado
+  · psmisc ya estaba instalado
+
+--- Verificación semana 7 ---
+  ✓ vmstat disponible
+  ✓ top disponible
+  ✓ ps disponible
+  ✓ taskset disponible
+  ✓ lscpu disponible
+  ✓ chrt disponible
+  ✓ nproc disponible
+  ✓ mpstat disponible
+  ✓ pidstat disponible
+  ✓ gcc disponible
+  ✓ la VM tiene 3 CPU lógicas (cocineros): se puede medir paralelismo
+  ✓ gcc compila y ejecuta un programa con hilos (pthread)
+  ✓ taskset puede fijar un plato a un cocinero sin sudo
+  ✓ /proc/<PID>/status muestra los cambios de contexto voluntarios e involuntarios
+
+Todo listo: 14 comprobaciones correctas. Tu VM está preparada para la semana 7.
