@@ -1,0 +1,48 @@
+# INFORME DE RESULTADOS – TALLER 1, SEMANA 8
+
+**Asignatura:** Sistemas Operativos  
+**Institución:** Escuela Politécnica Nacional  
+**Integrantes:** Dilan Agila y Emily Jurado  
+**Sistema operativo:** Windows PowerShell 5.1
+
+## 1. Identificación de procesos
+
+Se consultó el PID del proceso principal de PowerShell y se utilizó `Start-Process` para iniciar un proceso independiente.
+
+Se comprobó que el proceso hijo tenía su propio PID y que su proceso padre correspondía al PowerShell que lo inició.
+
+## 2. Códigos de salida
+
+Se realizaron pruebas con diferentes mecanismos de ejecución y recuperación de códigos de salida.
+
+Los resultados obtenidos fueron:
+
+| Prueba | Código o resultado |
+|---|---:|
+| Start-Process con `exit 7` | 7 |
+| Ejecución directa con `exit 4` | 4 |
+| Consulta de una ruta inexistente con `$?` | False |
+
+También se comprobó que `Start-Job` ejecuta el trabajo en un proceso independiente. La alternativa `Start-ThreadJob` no estaba disponible en el entorno utilizado.
+
+## 3. Lanzador de tareas en Windows
+
+Se implementó `lanzador_tareas.ps1` a partir de la plantilla original.
+
+El programa lee las tareas de un archivo, ignora comentarios y líneas vacías, inicia cada orden mediante `Start-Process`, registra los PID y espera a que terminen.
+
+Se probaron cinco tareas:
+
+| Tarea | Código obtenido |
+|---|---:|
+| Start-Sleep -Seconds 2 | 0 |
+| Get-ChildItem $env:WINDIR | 0 |
+| Get-Process -Id $PID | 0 |
+| Get-Item C:\carpeta\que\no\existe | 1 |
+| Start-Sleep -Seconds 1; exit 3 | 3 |
+
+El lanzador identificó correctamente las dos tareas que terminaron con error y presentó el veredicto FALLA, con código de salida final 1.
+
+## 4. Conclusión
+
+Las pruebas realizadas permitieron comprender cómo Windows administra los procesos, cómo se ejecutan tareas independientes y cómo se recuperan sus códigos de salida. Además, se implementó un lanzador que ejecuta varias órdenes, registra sus identificadores y presenta un resumen de los resultados.

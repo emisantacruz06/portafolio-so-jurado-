@@ -1,0 +1,28 @@
+== 1 - Lista de tareas ==
+Tareas leidas: 5
+
+== 2 - Lanzamiento de tareas ==
+[1] PID 5068 PPID 5059 sleep 2
+[2] PID 5070 PPID 5059 ls /etc > /dev/null
+[3] PID 5073 PPID 5059 grep -q root /etc/passwd
+[4] PID 5078 PPID 5059 ls /carpeta/que/no/existe
+[5] PID 5080 PPID 5059 sleep 1; exit 3
+
+== 3 - Espera y codigos de salida ==
+ls: no se puede acceder a ''/carpeta/que/no/existe'': No existe el archivo o directorio
+[2] PID 5070 termino con codigo 0
+[3] PID 5073 termino con codigo 0
+[4] PID 5078 termino con codigo 2
+[5] PID 5080 termino con codigo 3
+[1] PID 5068 termino con codigo 0
+
+== 4 - Resumen ==
+N     PID        CODIGO   DURACION     TAREA
+1     5068       0        2,0 s        sleep 2
+2     5070       0        0,0 s        ls /etc > /dev/null
+3     5073       0        0,1 s        grep -q root /etc/passwd
+4     5078       2        0,1 s        ls /carpeta/que/no/existe
+5     5080       3        1,0 s        sleep 1; exit 3
+
+VEREDICTO: FALLA - 2 tarea(s) terminaron con error.
+Código de salida final: 1

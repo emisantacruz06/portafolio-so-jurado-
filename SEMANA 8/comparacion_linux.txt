@@ -1,0 +1,157 @@
+--- lanzador_tareas_base.sh	2026-12-21 11:11:49.908906000 -0500
++++ lanzador_tareas.sh	2026-12-21 11:41:00.257083155 -0500
+@@ -1,60 +1,116 @@
+ #!/usr/bin/env bash
+ # =============================================================================
+-#  lanzador_tareas.sh · Deber 8 · Sistemas Operativos · EPN        ESQUELETO
++# lanzador_tareas.sh - Deber 8 - Sistemas Operativos - EPN
+ # -----------------------------------------------------------------------------
+-#  Lanza cada orden de una lista como un proceso hijo, las deja correr a la vez,
+-#  espera a cada una, anota su código de salida y su duración, e imprime un
+-#  veredicto.  Código de salida: 0 si todas terminaron con 0; 1 si alguna falló;
+-#  2 si hay un error de uso.
+-#  Uso:  ./lanzador_tareas.sh tareas_linux.txt
+-#  Integrantes: <apellido1> · <apellido2>
++# Lanza cada orden de una lista como un proceso hijo, las ejecuta en paralelo,
++# espera su finalizacion, registra su codigo de salida y duracion, e imprime
++# un veredicto.
++#
++# Codigo de salida:
++#   0: Todas las tareas terminaron correctamente.
++#   1: Una o mas tareas terminaron con error.
++#   2: Existe un error de uso.
++#
++# Uso: ./lanzador_tareas.sh tareas_linux.txt
++#
++# Integrante 1: Dilan Agila
++# Integrante 2: Emily Jurado
+ # =============================================================================
+-
+ ARCHIVO="${1:-}"
+ 
+-# ---------------------------------------------------------------- 1 · leer la lista
+-echo "== 1 · Lista de tareas =="
++echo "== 1 - Lista de tareas =="
++
+ if [ -z "$ARCHIVO" ] || [ ! -r "$ARCHIVO" ]; then
+     echo "Uso: $0 <archivo de tareas>" >&2
+     exit 2
+ fi
++
+ TAREAS=()
+-# TODO (Taller 1, paso D1): lean el archivo línea por línea con «while IFS= read -r linea»
+-#   y guarden en el arreglo TAREAS solo las líneas que no estén vacías ni empiecen con #.
+-#   Pista: case "$linea" in ''|\#*) continue ;; esac
+ 
+-echo "Tareas leídas: ${#TAREAS[@]}"
+-[ "${#TAREAS[@]}" -eq 0 ] && { echo "La lista está vacía."; exit 2; }
++while IFS= read -r linea || [ -n "$linea" ]; do
++    case "$linea" in
++        ''|\#*) continue ;;
++    esac
++    TAREAS+=("$linea")
++done < "$ARCHIVO"
++
++echo "Tareas leidas: ${#TAREAS[@]}"
++
++if [ "${#TAREAS[@]}" -eq 0 ]; then
++    echo "La lista esta vacia."
++    exit 2
++fi
+ 
+-# ------------------------------------------------- 2 · lanzar cada tarea (fork + exec)
+ echo
+-echo "== 2 · Lanzamiento (el shell hace fork + exec por cada una) =="
++echo "== 2 - Lanzamiento de tareas =="
++
+ PIDS=()
+ INICIO=()
+-# TODO (Taller 1, paso D2): para cada tarea i:
+-#   - lancen la orden con  bash -c "${TAREAS[$i]}" &   (el & la deja en segundo plano)
+-#   - guarden su PID en PIDS[$i] con $!  y la hora de inicio en INICIO[$i] con date +%s.%N
+-#   - impriman una línea:  [N] PID <pid> PPID <$$> <orden>
++declare -A INDICE
++
++for i in "${!TAREAS[@]}"; do
++    INICIO[$i]=$(date +%s.%N)
++    bash -c "${TAREAS[$i]}" &
++    PIDS[$i]=$!
++    INDICE[${PIDS[$i]}]=$i
++
++    printf '[%d] PID %s PPID %s %s\n' \
++        "$((i+1))" "${PIDS[$i]}" "$$" "${TAREAS[$i]}"
++done
+ 
+-# ------------------------- 3 · esperar a cada una en el orden en que terminan (wait = retirar la ficha)
+ echo
+-echo "== 3 · Espera y códigos de salida =="
++echo "== 3 - Espera y codigos de salida =="
++
+ CODIGOS=()
+ DURACION=()
+-# TODO (en casa): repitan tantas veces como tareas haya:
+-#   - wait -n -p TERMINO   espera al PRÓXIMO hijo que termine y deja su PID en TERMINO;
+-#     su código de salida queda en $?
+-#   - busquen a qué tarea i corresponde ese PID (pista: un arreglo asociativo
+-#     declare -A INDICE con INDICE[PID]=i, llenado antes del bucle)
+-#   - guarden el código en CODIGOS[$i] y la duración (con un decimal) en DURACION[$i]
+-#   - impriman: [N] PID <pid> terminó con código <c>
+-#   ¿Por qué no basta con  wait "${PIDS[$i]}"  en orden? Pruébenlo y miren las duraciones.
+ 
+-# ------------------------------------------------------------- 4 · tabla y veredicto
++for ((j=0; j<${#TAREAS[@]}; j++)); do
++    unset TERMINO
++
++    if wait -n -p TERMINO; then
++        codigo=0
++    else
++        codigo=$?
++    fi
++
++    i=${INDICE[$TERMINO]}
++    fin=$(date +%s.%N)
++
++    duracion=$(awk -v f="$fin" -v ini="${INICIO[$i]}" \
++        'BEGIN {printf "%.1f", f-ini}')
++
++    CODIGOS[$i]=$codigo
++    DURACION[$i]=$duracion
++
++    printf '[%d] PID %s termino con codigo %s\n' \
++        "$((i+1))" "$TERMINO" "$codigo"
++done
++
++echo
++echo "== 4 - Resumen =="
++
++printf '%-5s %-10s %-8s %-12s %s\n' \
++    "N" "PID" "CODIGO" "DURACION" "TAREA"
++
++fallos=0
++
++for i in "${!TAREAS[@]}"; do
++    printf '%-5s %-10s %-8s %-12s %s\n' \
++        "$((i+1))" "${PIDS[$i]}" "${CODIGOS[$i]}" \
++        "${DURACION[$i]} s" "${TAREAS[$i]}"
++
++    if [ "${CODIGOS[$i]}" -ne 0 ]; then
++        ((fallos++))
++    fi
++done
++
+ echo
+-echo "== 4 · Resumen =="
+-# TODO (en casa): impriman la tabla  N · PID · CÓDIGO · DURACIÓN · TAREA,
+-#   cuenten las tareas con código distinto de 0 y terminen con:
+-#     VEREDICTO: OK ...     y  exit 0   si ninguna falló
+-#     VEREDICTO: FALLA ...  y  exit 1   si alguna falló
+-exit 0
++
++if [ "$fallos" -eq 0 ]; then
++    echo "VEREDICTO: OK - Todas las tareas terminaron correctamente."
++    exit 0
++else
++    echo "VEREDICTO: FALLA - $fallos tarea(s) terminaron con error."
++    exit 1
++fi
++

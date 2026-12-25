@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Informe de planificacion de CPU (El jefe de cocina) - Semana 7
-.DESCRIPTION
+.DESCRIPCION
     Revisa cores/SMT, cola de listos, procesos con mas hilos, cambios de contexto y prioridades.
     Autores: Emily Jurado y Dilan Agila
     Fecha: 2026-12-18

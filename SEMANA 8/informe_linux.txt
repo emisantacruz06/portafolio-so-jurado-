@@ -1,0 +1,65 @@
+# INFORME DE RESULTADOS – TALLER 1, SEMANA 8
+
+**Asignatura:** Sistemas Operativos  
+**Institución:** Escuela Politécnica Nacional  
+**Integrantes:** Dilan Agila y Emily Jurado  
+**Sistema operativo:** AlmaLinux 10.2
+
+## 1. Creación de procesos mediante fork()
+
+Se compiló y ejecutó el programa `platos_fork.c` para comprobar la creación de procesos hijos.
+
+Los resultados obtenidos fueron:
+
+| Profundidad | Número de procesos |
+|---|---:|
+| 1 | 2 |
+| 2 | 4 |
+| 3 | 8 |
+
+Se comprobó que la cantidad de procesos aumenta de forma exponencial conforme se incrementa la profundidad del árbol.
+
+## 2. Ejecución de programas mediante exec() y wait()
+
+Se utilizaron los programas `paso3_wait` y `paso4_lanzador`.
+
+Con `strace` se observó la creación del proceso hijo, la ejecución del programa mediante `execve()` y la espera del padre mediante `wait4()`.
+
+Se comprobó que el proceso padre recuperó el código de salida del hijo. También se verificaron los códigos 2, 1 y 143 en diferentes pruebas.
+
+## 3. Diferencia entre procesos e hilos
+
+Se ejecutó `proceso_o_hilo` en sus dos modalidades.
+
+- En la modalidad proceso, el hijo tuvo su propio espacio de memoria y el contador del padre permaneció en cero.
+- En la modalidad hilo, ambos compartieron el espacio de memoria y el contador del padre llegó a 100.
+
+También se comprobó la existencia de varios hilos mediante `ps -L`.
+
+## 4. Lanzador de tareas en Linux
+
+Se implementó `lanzador_tareas.sh` a partir de la plantilla original.
+
+El programa lee las tareas de un archivo, ignora comentarios y líneas vacías, ejecuta las órdenes en paralelo, registra sus PID, espera su finalización y presenta una tabla con los códigos de salida y las duraciones.
+
+Se ejecutaron cinco tareas de prueba. Tres finalizaron con código 0 y dos presentaron errores esperados: una devolvió código 2 y otra código 3.
+
+El veredicto fue FALLA y el código final del lanzador fue 1, de acuerdo con su funcionamiento.
+
+## 5. Reto: minishell
+
+Se modificó `minishell.c` para incorporar `waitpid()` y recuperar el estado de finalización de cada proceso hijo.
+
+Se realizaron las siguientes pruebas:
+
+| Comando | Código obtenido |
+|---|---:|
+| true | 0 |
+| false | 1 |
+| ls /nada | 2 |
+
+Los resultados fueron correctos. Además, se comprobó que la minishell finalizara después de ingresar `salir`.
+
+## 6. Conclusión
+
+Durante el taller se practicó la creación y administración de procesos, la ejecución de programas, la espera de procesos hijos y la diferencia entre procesos e hilos. También se implementó un lanzador de tareas y se completó una minishell que recupera correctamente los códigos de salida. Las pruebas permitieron comprobar el funcionamiento de los conceptos estudiados.
